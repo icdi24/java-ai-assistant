@@ -1,0 +1,29 @@
+# Environment & Secrets (NEVER commit API keys or passwords)
+.env
+.env.local
+.env.*.local
+
+# Office temporary lock files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# Maven & Java build outputs
+target/
+*.jar
+*.war
+*.class
+*.log
+
+# Node & Frontend build outputs
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+
+# IDE & OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
