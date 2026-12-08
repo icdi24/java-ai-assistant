@@ -1,0 +1,20 @@
+[2026-12-08 14:19:43] [OP=PLAN_GENERATE] [USER=1] [RESULT=SUCCESS] 生成计划草稿 draftId=1, examDate=2026-12-15, weekdayLimit=45, tasks=15, validationPassed=true（未确认，未写入日程文件）
+[2026-12-08 14:29:36] [OP=PLAN_GENERATE] [USER=1] [RESULT=SUCCESS] 生成计划草稿 draftId=2, examDate=2026-12-15, weekdayLimit=45, tasks=7, validationPassed=true（未确认，未写入日程文件）
+[2026-12-08 14:30:53] [OP=PLAN_GENERATE] [USER=1] [RESULT=SUCCESS] 生成计划草稿 draftId=3, examDate=2026-12-15, weekdayLimit=45, tasks=8, validationPassed=true（未确认，未写入日程文件）
+[2026-12-08 14:31:06] [OP=PLAN_MODIFY] [USER=1] [RESULT=SUCCESS] 修改草稿 draftId=3, request=周五有事，把练习移到周六, summary=将原定于周五（2026-12-11）的 'Java I/O 与异常关闭综合练习' 移动至周六（2026-12-12）。调整了周六的任务安排，确保周末总时长未超过90分钟限制。（仍为 DRAFT，未写入日程文件）
+[2026-12-08 14:31:06] [OP=SCHEDULE_WRITE_DENIED] [USER=1] [RESULT=REJECTED] 未确认的草稿试图写入本地日程 draftId=3, status=DRAFT
+[2026-12-08 14:32:34] [OP=PLAN_GENERATE] [USER=1] [RESULT=SUCCESS] 生成计划草稿 draftId=4, examDate=2026-12-15, weekdayLimit=45, tasks=8, validationPassed=true（未确认，未写入日程文件）
+[2026-12-08 14:32:47] [OP=PLAN_MODIFY] [USER=1] [RESULT=SUCCESS] 修改草稿 draftId=4, request=周五有事，把练习移到周六, summary=将原定于周五（2026-12-11）的 Java I/O 练习任务移动至周六（2026-12-12）。周六总时长调整为 90 分钟，未超过周末限额。（仍为 DRAFT，未写入日程文件）
+[2026-12-08 14:32:47] [OP=SCHEDULE_WRITE_DENIED] [USER=1] [RESULT=REJECTED] 未确认的草稿试图写入本地日程 draftId=4, status=DRAFT
+[2026-12-08 14:32:49] [OP=PLAN_CONFIRM] [USER=1] [RESULT=SUCCESS] 确认新学习计划 planId=1, draftId=4, title=Java 期末考试冲刺计划（测例2）, tasks=3
+[2026-12-08 14:32:49] [OP=SCHEDULE_WRITE] [USER=1] [RESULT=SUCCESS] 通过 LocalScheduleTool 写入本地日程 file=schedule.txt, planId=1, taskCount=3
+[2026-12-08 14:32:49] [OP=TASK_STATUS_UPDATE] [USER=1] [RESULT=SUCCESS] taskId=1, name=复习 Java 集合框架核心概念, PENDING -> DONE
+[2026-12-08 14:32:49] [OP=OVERDUE_REMINDER] [USER=SYSTEM] [RESULT=ALERT] 启动巡检发现 1 项逾期未完成任务 -> 2026-12-06:Java I/O 与异常关闭综合练习
+[2026-12-08 14:32:49] [OP=FOCUS_RECORD] [USER=1] [RESULT=SUCCESS] taskId=3, name=多线程与同步机制复习, +25 min (累计 25 min), markDone=false
+[2026-12-08 14:32:57] [OP=RESCHEDULE_PREVIEW] [USER=1] [RESULT=SUCCESS] 生成重排提案 draftId=5, planId=1, pendingTasks=2, diffs=1（待用户确认，原计划未改动）
+[2026-12-08 14:32:59] [OP=RESCHEDULE_CONFIRM] [USER=1] [RESULT=SUCCESS] 确认并应用智能重排 planId=1, draftId=5, tasks=3
+[2026-12-08 14:32:59] [OP=SCHEDULE_WRITE] [USER=1] [RESULT=SUCCESS] 通过 LocalScheduleTool 写入本地日程 file=schedule.txt, planId=1, taskCount=3
+[2026-12-08 14:33:45] [OP=OVERDUE_REMINDER] [USER=SYSTEM] [RESULT=OK] 启动巡检完成（2026-12-08）：无逾期未完成任务
+[2026-12-08 14:33:46] [OP=ICS_EXPORT] [USER=1] [RESULT=SUCCESS] 导出标准 .ics 日历文件 planId=1, title=Java 期末考试冲刺计划（测例2）, events=3
+[2026-12-08 14:45:55] [OP=OVERDUE_REMINDER] [USER=SYSTEM] [RESULT=OK] 启动巡检完成（2026-12-08）：无逾期未完成任务
+[2026-12-08 14:46:48] [OP=OVERDUE_REMINDER] [USER=SYSTEM] [RESULT=OK] 启动巡检完成（2026-12-08）：无逾期未完成任务

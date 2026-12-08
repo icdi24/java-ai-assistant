@@ -1,0 +1,55 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: java-ai-assistant
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:java_ai_assistant}?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+knife4j:
+  enable: true
+  openapi:
+    title: "基于 LangChain4j 的个人 AI 任务助理 API"
+    description: "Java 期末大作业 - 个人 AI 任务助理后端接口文档"
+    version: "1.0.0"
+  setting:
+    language: zh-CN
+    enable-swagger-models: true
+    enable-document-manage: true
+    enable-debug: true
+
+assistant:
+  llm:
+    api-key: ${LLM_API_KEY:}
+    base-url: ${LLM_BASE_URL:https://ws-fc0kv4ztly8ubeuv.cn-beijing.maas.aliyuncs.com/compatible-mode/v1}
+    model: ${LLM_MODEL:qwen3.7-plus}
+    temperature: 0.2
+    timeout-seconds: 90
+    fallback:
+      api-key: ${DEEPSEEK_API_KEY:}
+      base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com/v1}
+      model: ${DEEPSEEK_MODEL:deepseek-chat}
+  storage:
+    data-dir: ${ASSISTANT_DATA_DIR:./data}
+    material-file: ${ASSISTANT_MATERIAL_FILE:java-review-outline.txt}
+    schedule-file: ${ASSISTANT_SCHEDULE_FILE:schedule.txt}
+    audit-log-file: ${ASSISTANT_AUDIT_LOG_FILE:assistant-audit.txt}
+    small-doc-char-threshold: 12000
+
+logging:
+  level:
+    root: INFO
+    org.example.assistant: INFO
